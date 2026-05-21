@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>Apex Packaging – Disposable Packaging Solutions</title>
+ <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+ <style>
+   :root {
+     --ink:     #0f1a10;
+     --forest:  #1b4332;
+     --leaf:    #2d6a4f;
+     --lime:    #74c69d;
+     --mint:    #b7e4c7;
+     --cream:   #f8f5ef;
+     --sand:    #e9e2d5;
+     --white:   #ffffff;
+     --accent:  #f4a124;
+     --accent2: #e07b00;
+   }
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   html { scroll-behavior: smooth; }
+   body {
+     font-family: 'DM Sans', sans-serif;
+     background: var(--cream);
+     color: var(--ink);
+     overflow-x: hidden;
+   }
+
+   /* ── NOISE TEXTURE OVERLAY ── */
+   body::before {
+     content: '';
+     position: fixed; inset: 0;
+     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+     pointer-events: none; z-index: 9999; opacity: .35;
+   }
+
+   /* ── NAV ── */
+   nav {
+     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+     display: flex; align-items: center; justify-content: space-between;
+     padding: 1.1rem 5%;
+     background: rgba(15,26,16,.92);
+     backdrop-filter: blur(12px);
+     border-bottom: 1px solid rgba(116,198,157,.15);
+   }
+   .nav-logo {
+     font-family: 'Bebas Neue', sans-serif;
+     font-size: 1.9rem;
+     letter-spacing: .05em;
+     color: var(--white);
+     text-decoration: none;
+   }
+   .nav-logo span { color: var(--accent); }
+   .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+   .nav-links a {
+     color: rgba(255,255,255,.75);
+     text-decoration: none;
+     font-size: .9rem;
+     font-weight: 500;
+     letter-spacing: .04em;
+     text-transform: uppercase;
+     transition: color .25s;
+   }
+   .nav-links a:hover { color: var(--lime); }
+   .nav-cta {
+     background: var(--accent);
+     color: var(--ink) !important;
+     padding: .5rem 1.3rem;
+     border-radius: 4px;
+     font-weight: 600 !important;
+   }
+   .nav-cta:hover { background: var(--accent2); color: var(--white) !important; }
+   .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+   .hamburger span { width: 25px; height: 2px; background: var(--white); transition: .3s; }
+
+   /* ── HERO ── */
+   #home {
+     min-height: 100vh;
+     background: var(--forest);
+     display: flex; align-items: center;
+     position: relative; overflow: hidden;
+     padding-top: 80px;
+   }
+   .hero-bg-pattern {
+     position: absolute; inset: 0;
+     background:
+       radial-gradient(ellipse 70% 60% at 80% 50%, rgba(116,198,157,.12) 0%, transparent 70%),
+       radial-gradient(ellipse 40% 40% at 10% 80%, rgba(244,161,36,.08) 0%, transparent 60%);
+   }
+   .hero-grid-lines {
+     position: absolute; inset: 0;
+     background-image: linear-gradient(rgba(116,198,157,.06) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(116,198,157,.06) 1px, transparent 1px);
+     background-size: 60px 60px;
+   }
+   .hero-content {
+     position: relative; z-index: 2;
+     padding: 0 5%;
+     max-width: 750px;
+   }
+   .hero-tag {
+     display: inline-block;
+     background: rgba(116,198,157,.15);
+     border: 1px solid rgba(116,198,157,.3);
+     color: var(--lime);
+     font-size: .78rem;
+     letter-spacing: .12em;
+     text-transform: uppercase;
+     padding: .4rem 1rem;
+     border-radius: 2px;
+     margin-bottom: 1.5rem;
+     animation: fadeUp .6s ease both;
+   }
+   .hero-title {
+     font-family: 'Bebas Neue', sans-serif;
+     font-size: clamp(3.8rem, 9vw, 7.5rem);
+     line-height: .95;
+     color: var(--white);
+     margin-bottom: 1.5rem;
+     animation: fadeUp .7s .1s ease both;
+   }
+   .hero-title em {
+     font-family: 'Playfair Display', serif;
+     font-style: italic;
+     color: var(--accent);
+     font-size: .75em;
+   }
+   .hero-sub {
+     font-size: 1.05rem;
+     color: rgba(255,255,255,.65);
+     line-height: 1.7;
+     max-width: 520px;
+     margin-bottom: 2.5rem;
+     font-weight: 300;
+     animation: fadeUp .7s .2s ease both;
+   }
+   .hero-btns {
+     display: flex; gap: 1rem; flex-wrap: wrap;
+     animation: fadeUp .7s .3s ease both;
+   }
+   .btn-primary {
+     display: inline-flex; align-items: center; gap: .6rem;
+     background: var(--accent);
+     color: var(--ink);
+     padding: .85rem 2rem;
+     border-radius: 4px;
+     font-weight: 700;
+     font-size: 1rem;
+     text-decoration: none;
+     transition: background .25s, transform .2s;
+   }
+   .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+   .btn-outline {
+     display: inline-flex; align-items: center; gap: .6rem;
+     border: 1.5px solid rgba(255,255,255,.3);
+     color: var(--white);
+     padding: .85rem 2rem;
+     border-radius: 4px;
+     font-weight: 500;
+     font-size: 1rem;
+     text-decoration: none;
+     transition: border-color .25s, background .25s, transform .2s;
+   }
+   .btn-outline:hover { border-color: var(--lime); background: rgba(116,198,157,.08); transform: translateY(-2px); }
+   .hero-stats {
+     position: absolute; right: 5%; bottom: 10%;
+     display: flex; flex-direction: column; gap: 1.5rem;
+     animation: fadeLeft .8s .4s ease both;
+   }
+   .stat-card {
+     background: rgba(255,255,255,.06);
+     border: 1px solid rgba(255,255,255,.1);
+     border-radius: 8px;
+     padding: 1.1rem 1.5rem;
+     text-align: center;
+     backdrop-filter: blur(8px);
+   }
+   .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--accent); line-height: 1; }
+   .stat-label { font-size: .78rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; margin-top: .2rem; }
+   .scroll-hint {
+     position: absolute; bottom: 2rem; left: 50%;
+     transform: translateX(-50%);
+     display: flex; flex-direction: column; align-items: center; gap: .4rem;
+     color: rgba(255,255,255,.3); font-size: .75rem; letter-spacing: .1em;
+     text-transform: uppercase; animation: bounce 2s infinite;
+   }
+   .scroll-hint svg { width: 18px; opacity: .5; }
+
+   /* ── TRUST BAR ── */
+   .trust-bar {
+     background: var(--ink);
+     padding: 1rem 5%;
+     display: flex; align-items: center; justify-content: center;
+     gap: 3rem; flex-wrap: wrap;
+     border-bottom: 1px solid rgba(116,198,157,.1);
+   }
+   .trust-item {
+     display: flex; align-items: center; gap: .6rem;
+     color: rgba(255,255,255,.5);
+     font-size: .82rem;
+     letter-spacing: .05em;
+     text-transform: uppercase;
+   }
+   .trust-item svg { color: var(--lime); flex-shrink: 0; }
+
+   /* ── SECTIONS COMMON ── */
+   section { padding: 5.5rem 5%; }
+   .section-tag {
+     font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+     color: var(--leaf); font-weight: 600; margin-bottom: .6rem;
+   }
+   .section-title {
+     font-family: 'Bebas Neue', sans-serif;
+     font-size: clamp(2.4rem, 5vw, 4rem);
+     line-height: 1;
+     color: var(--ink);
+     margin-bottom: 1rem;
+   }
+   .section-sub {
+     font-size: 1rem; color: #5a6b60; line-height: 1.7;
+     max-width: 540px; font-weight: 300;
+   }
+   .section-header { margin-bottom: 3.5rem; }
+
+   /* ── PRODUCTS ── */
+   #products { background: var(--white); }
+   .products-intro { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem; }
+   .category-filter { display: flex; gap: .6rem; flex-wrap: wrap; }
+   .filter-btn {
+     border: 1.5px solid var(--sand);
+     background: transparent;
+     color: #5a6b60;
+     padding: .45rem 1.1rem;
+     border-radius: 20px;
+     font-size: .82rem;
+     font-family: 'DM Sans', sans-serif;
+     cursor: pointer;
+     transition: all .2s;
+   }
+   .filter-btn.active, .filter-btn:hover {
+     background: var(--forest);
+     border-color: var(--forest);
+     color: var(--white);
+   }
+   .products-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+     gap: 1.5rem;
+   }
+   .product-card {
+     background: var(--cream);
+     border: 1px solid var(--sand);
+     border-radius: 10px;
+     overflow: hidden;
+     transition: transform .25s, box-shadow .25s;
+     cursor: pointer;
+   }
+   .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(27,67,50,.12); }
+   .product-img {
+     height: 180px;
+     display: flex; align-items: center; justify-content: center;
+     font-size: 4rem;
+     background: linear-gradient(135deg, var(--sand) 0%, #ddd8cf 100%);
+     position: relative; overflow: hidden;
+   }
+   .product-img::after {
+     content: '';
+     position: absolute; inset: 0;
+     background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,.05));
+   }
+   .product-badge {
+     position: absolute; top: .8rem; right: .8rem;
+     background: var(--accent); color: var(--ink);
+     font-size: .7rem; font-weight: 700;
+     padding: .25rem .65rem; border-radius: 3px;
+     text-transform: uppercase; letter-spacing: .05em;
+   }
+   .product-body { padding: 1.2rem 1.3rem 1.4rem; }
+   .product-cat { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--leaf); font-weight: 600; margin-bottom: .3rem; }
+   .product-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; color: var(--ink); margin-bottom: .4rem; letter-spacing: .03em; }
+   .product-desc { font-size: .85rem; color: #6b7c72; line-height: 1.5; margin-bottom: 1rem; }
+   .product-footer { display: flex; align-items: center; justify-content: space-between; }
+   .product-sizes { font-size: .78rem; color: #8a9b90; }
+   .order-btn {
+     background: var(--forest);
+     color: var(--white);
+     border: none;
+     padding: .5rem 1.1rem;
+     border-radius: 4px;
+     font-size: .82rem;
+     font-family: 'DM Sans', sans-serif;
+     font-weight: 600;
+     cursor: pointer;
+     transition: background .2s, transform .15s;
+     text-decoration: none;
+     display: inline-block;
+   }
+   .order-btn:hover { background: var(--leaf); transform: scale(1.04); }
+
+   /* ── HOW TO ORDER ── */
+   #order {
+     background: var(--forest);
+     position: relative; overflow: hidden;
+   }
+   #order .section-title { color: var(--white); }
+   #order .section-tag { color: var(--lime); }
+   #order .section-sub { color: rgba(255,255,255,.6); }
+   .order-bg {
+     position: absolute; inset: 0;
+     background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(116,198,157,.08) 0%, transparent 70%);
+   }
+   .steps-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+     gap: 1.5rem;
+     position: relative; z-index: 1;
+   }
+   .step-card {
+     background: rgba(255,255,255,.05);
+     border: 1px solid rgba(255,255,255,.1);
+     border-radius: 10px;
+     padding: 2rem 1.5rem;
+     transition: background .25s, transform .25s;
+   }
+   .step-card:hover { background: rgba(255,255,255,.09); transform: translateY(-4px); }
+   .step-num {
+     font-family: 'Bebas Neue', sans-serif;
+     font-size: 3.5rem;
+     color: rgba(116,198,157,.2);
+     line-height: 1;
+     margin-bottom: .5rem;
+   }
+   .step-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+   .step-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--white); margin-bottom: .5rem; letter-spacing: .03em; }
+   .step-desc { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+   .order-cta-row {
+     margin-top: 3rem;
+     display: flex; gap: 1.2rem; flex-wrap: wrap;
+     position: relative; z-index: 1;
+   }
+   .btn-whatsapp {
+     display: inline-flex; align-items: center; gap: .65rem;
+     background: #25D366;
+     color: var(--white);
+     padding: .95rem 2.2rem;
+     border-radius: 4px;
+     font-weight: 700;
+     font-size: 1rem;
+     text-decoration: none;
+     transition: background .2s, transform .2s;
+   }
+   .btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-2px); }
+   .btn-phone {
+     display: inline-flex; align-items: center; gap: .65rem;
+     border: 1.5px solid rgba(255,255,255,.25);
+     color: var(--white);
+     padding: .95rem 2.2rem;
+     border-radius: 4px;
+     font-weight: 500;
+     font-size: 1rem;
+     text-decoration: none;
+     transition: all .2s;
+   }
+   .btn-phone:hover { border-color: var(--lime); background: rgba(116,198,157,.08); transform: translateY(-2px); }
+
+   /* ── WHY US ── */
+   #why { background: var(--cream); }
+   .why-grid {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 1.2rem;
+   }
+   .why-card {
+     background: var(--white);
+     border: 1px solid var(--sand);
+     border-radius: 10px;
+     padding: 1.8rem;
+     display: flex; gap: 1.1rem;
+     transition: box-shadow .25s, transform .25s;
+   }
+   .why-card:hover { box-shadow: 0 12px 30px rgba(27,67,50,.1); transform: translateY(-3px); }
+   .why-icon {
+     width: 48px; height: 48px; border-radius: 10px;
+     background: linear-gradient(135deg, var(--forest), var(--leaf));
+     display: flex; align-items: center; justify-content: center;
+     font-size: 1.3rem; flex-shrink: 0;
+   }
+   .why-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: .03em; margin-bottom: .35rem; }
+   .why-card p { font-size: .87rem; color: #6b7c72; line-height: 1.6; }
+   .why-large {
+     grid-column: 1 / -1;
+     background: var(--forest);
+     color: var(--white);
+     flex-direction: column;
+     align-items: flex-start;
+   }
+   .why-large .why-icon { background: rgba(116,198,157,.2); }
+   .why-large h3 { color: var(--white); font-size: 1.5rem; }
+   .why-large p { color: rgba(255,255,255,.65); }
+
+/* ── ABOUT ── */
+   #about {
+     background: var(--ink);
+     display: grid; grid-template-columns: 1fr 1fr;
+     gap: 5rem; align-items: center;
+   }
+   #about .section-title { color: var(--white); }
+   #about .section-tag { color: var(--lime); }
+   #about p { color: rgba(255,255,255,.6); line-height: 1.75; font-size: .95rem; margin-bottom: 1.2rem; }
+   .about-visual {
+     position: relative; height: 420px;
+   }
+   .about-box {
+     position: absolute;
+     border-radius: 10px;
+     display: flex; align-items: center; justify-content: center;
+     font-size: 3.5rem;
+   }
+   .about-box-1 {
+     width: 65%; height: 65%; top: 0; left: 0;
+     background: var(--forest);
+     border: 1px solid rgba(116,198,157,.2);
+   }
+   .about-box-2 {
+     width: 55%; height: 55%; bottom: 0; right: 0;
+     background: rgba(244,161,36,.12);
+     border: 1px solid rgba(244,161,36,.25);
+   }
+   .about-badge {
+     position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+     background: var(--accent);
+     color: var(--ink);
+     font-family: 'Bebas Neue', sans-serif;
+     font-size: 1rem;
+     letter-spacing: .08em;
+     padding: .7rem 1.2rem;
+     border-radius: 6px;
+     text-align: center;
+     white-space: nowrap;
+     z-index: 2;
+     box-shadow: 0 8px 24px rgba(244,161,36,.3);
+   }
+
+   /* ── CONTACT ── */
+   #contact { background: var(--white); }
+   .contact-grid {
+     display: grid; grid-template-columns: 1fr 1fr;
+     gap: 4rem; align-items: start;
+   }
+   .contact-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--ink); margin-bottom: 1.5rem; letter-spacing: .03em; }
+   .contact-item {
+     display: flex; gap: 1rem; align-items: flex-start;
+     margin-bottom: 1.3rem;
+   }
+   .contact-icon {
+     width: 42px; height: 42px; border-radius: 8px;
+     background: var(--cream);
+     border: 1px solid var(--sand);
+     display: flex; align-items: center; justify-content: center;
+     font-size: 1.1rem; flex-shrink: 0;
+   }
+   .contact-item-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #9aab9f; font-weight: 600; margin-bottom: .2rem; }
+   .contact-item-val { font-size: .95rem; color: var(--ink); font-weight: 500; }
+   .contact-item-val a { color: var(--ink); text-decoration: none; }
+   .contact-item-val a:hover { color: var(--leaf); }
+   .contact-form-side h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--ink); margin-bottom: 1.5rem; letter-spacing: .03em; }
+   .form-group { margin-bottom: 1.1rem; }
+   .form-group label { display: block; font-size: .8rem; font-weight: 600; color: #5a6b60; text-transform: uppercase; letter-spacing: .07em; margin-bottom: .4rem; }
+   .form-group input,
+   .form-group textarea,
+   .form-group select {
+     width: 100%;
+     background: var(--cream);
+     border: 1.5px solid var(--sand);
+     border-radius: 6px;
+     padding: .75rem 1rem;
+     font-family: 'DM Sans', sans-serif;
+     font-size: .92rem;
+     color: var(--ink);
+     transition: border-color .2s, box-shadow .2s;
+     outline: none;
+   }
+   .form-group input:focus,
+   .form-group textarea:focus,
+   .form-group select:focus {
+     border-color: var(--leaf);
+     box-shadow: 0 0 0 3px rgba(45,106,79,.1);
+   }
+   .form-group textarea { resize: vertical; min-height: 100px; }
+   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+   .submit-btn {
+     width: 100%;
+     background: var(--forest);
+     color: var(--white);
+     border: none;
+     padding: .9rem;
+     border-radius: 6px;
+     font-family: 'DM Sans', sans-serif;
+     font-size: 1rem;
+     font-weight: 700;
+     cursor: pointer;
+     transition: background .2s, transform .2s;
+     margin-top: .5rem;
+   }
+   .submit-btn:hover { background: var(--leaf); transform: translateY(-2px); }
+   .form-note { font-size: .78rem; color: #9aab9f; text-align: center; margin-top: .6rem; }
+
+   /* ── FOOTER ── */
+   footer {
+     background: var(--ink);
+     padding: 3rem 5% 1.5rem;
+     border-top: 1px solid rgba(116,198,157,.1);
+   }
+   .footer-top {
+     display: flex; justify-content: space-between;
+     flex-wrap: wrap; gap: 2rem;
+     margin-bottom: 2.5rem;
+   }
+   .footer-brand .nav-logo { font-size: 1.7rem; }
+   .footer-brand p { color: rgba(255,255,255,.4); font-size: .85rem; max-width: 260px; line-height: 1.6; margin-top: .7rem; }
+   .footer-col h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: .1em; color: rgba(255,255,255,.5); margin-bottom: 1rem; }
+   .footer-col ul { list-style: none; }
+   .footer-col li { margin-bottom: .5rem; }
+   .footer-col a { color: rgba(255,255,255,.45); text-decoration: none; font-size: .88rem; transition: color .2s; }
+   .footer-col a:hover { color: var(--lime); }
+   .footer-bottom {
+     border-top: 1px solid rgba(255,255,255,.06);
+     padding-top: 1.2rem;
+     display: flex; justify-content: space-between; align-items: center;
+     flex-wrap: wrap; gap: .8rem;
+   }
+   .footer-bottom p { color: rgba(255,255,255,.25); font-size: .8rem; }
+   .footer-social { display: flex; gap: .8rem; }
+   .social-link {
+     width: 34px; height: 34px; border-radius: 6px;
+     border: 1px solid rgba(255,255,255,.1);
+     display: flex; align-items: center; justify-content: center;
+     color: rgba(255,255,255,.4);
+     text-decoration: none; font-size: .9rem;
+     transition: all .2s;
+   }
+   .social-link:hover { border-color: var(--lime); color: var(--lime); }
+
+   /* ── FLOATING ORDER BTN ── */
+   .float-order {
+     position: fixed; bottom: 2rem; right: 2rem;
+     background: #25D366;
+     color: var(--white);
+     padding: .85rem 1.4rem;
+     border-radius: 50px;
+     display: flex; align-items: center; gap: .6rem;
+     text-decoration: none;
+     font-weight: 700; font-size: .9rem;
+     box-shadow: 0 8px 25px rgba(37,211,102,.35);
+     z-index: 500;
+     transition: transform .25s, box-shadow .25s;
+     animation: pulse 2.5s infinite;
+   }
+   .float-order:hover { transform: scale(1.06) translateY(-2px); box-shadow: 0 12px 35px rgba(37,211,102,.45); }
+   .float-order svg { width: 20px; }
+
+   /* ── MODAL ── */
+   .modal-overlay {
+     display: none;
+     position: fixed; inset: 0; z-index: 1000;
+     background: rgba(15,26,16,.75);
+     backdrop-filter: blur(6px);
+     align-items: center; justify-content: center;
+   }
+   .modal-overlay.active { display: flex; }
+   .modal {
+     background: var(--white);
+     border-radius: 12px;
+     padding: 2.5rem;
+     max-width: 480px; width: 90%;
+     position: relative;
+     animation: scaleIn .25s ease;
+   }
+   .modal-close {
+     position: absolute; top: 1rem; right: 1rem;
+     background: var(--sand); border: none;
+     width: 32px; height: 32px; border-radius: 50%;
+     cursor: pointer; font-size: 1rem; color: var(--ink);
+     display: flex; align-items: center; justify-content: center;
+   }
+   .modal h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: .3rem; }
+   .modal .product-tag { font-size: .75rem; color: var(--leaf); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 1.2rem; }
+   .modal p { font-size: .9rem; color: #5a6b60; line-height: 1.65; margin-bottom: 1.5rem; }
+   .modal-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+   /* ── ANIMATIONS ── */
+   @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+   @keyframes fadeLeft { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+   @keyframes scaleIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+   @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+   @keyframes pulse { 0%,100% { box-shadow: 0 8px 25px rgba(37,211,102,.35); } 50% { box-shadow: 0 8px 35px rgba(37,211,102,.6); } }
+
+   /* ── MOBILE ── */
+   @media (max-width: 900px) {
+     .hero-stats { display: none; }
+     #about { grid-template-columns: 1fr; gap: 2.5rem; }
+     .about-visual { height: 260px; }
+     .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+     .why-grid { grid-template-columns: 1fr; }
+     .why-large { grid-column: auto; }
+   }
+   @media (max-width: 680px) {
+     .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(15,26,16,.97); padding: 1.5rem 5%; gap: 1.2rem; }
+     .nav-links.open { display: flex; }
+     .hamburger { display: flex; }
+     .hero-content { padding: 0 4%; }
+     .form-row { grid-template-columns: 1fr; }
+     .footer-top { flex-direction: column; }
+   }
+ </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+ <a href="#home" class="nav-logo">Apex<span>.</span>Packaging</a>
+ <ul class="nav-links" id="navLinks">
+   <li><a href="#home">Home</a></li>
+   <li><a href="#products">Products</a></li>
+   <li><a href="#order">How to Order</a></li>
+   <li><a href="#why">Why Us</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#contact" class="nav-cta">Contact</a></li>
+ </ul>
+ <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+   <span></span><span></span><span></span>
+ </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+ <div class="hero-bg-pattern"></div>
+ <div class="hero-grid-lines"></div>
+ <div class="hero-content">
+   <div class="hero-tag">🌿 Premium Disposable Packaging</div>
+   <h1 class="hero-title">Pack Smarter.<br><em>Look Better.</em><br>Deliver More.</h1>
+   <p class="hero-sub">Apex Packaging supplies high-quality disposable packaging solutions for businesses of all sizes — from street vendors to restaurant chains. Reliable stock, fast turnaround, great prices.</p>
+   <div class="hero-btns">
+     <a href="#products" class="btn-primary">
+       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 3h18l-2 13H5L3 3zM16 16a4 4 0 11-8 0"/></svg>
+       Browse Products
+     </a>
+     <a href="#order" class="btn-outline">
+       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+       How to Order
+     </a>
+   </div>
+ </div>
+ <div class="hero-stats">
+   <div class="stat-card"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+   <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Product Lines</div></div>
+   <div class="stat-card"><div class="stat-num">24h</div><div class="stat-label">Fast Delivery</div></div>
+ </div>
+ <div class="scroll-hint">
+   <span>Scroll</span>
+   <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+ </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust-bar">
+ <div class="trust-item">
+   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   Bulk Orders Welcome
+ </div>
+ <div class="trust-item">
+   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+   Fast Delivery
+ </div>
+ <div class="trust-item">
+   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+   Quality Guaranteed
+ </div>
+ <div class="trust-item">
+   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+   Dedicated Support
+ </div>
+</div>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+ <div class="products-intro">
+   <div>
+     <div class="section-tag">Our Range</div>
+     <h2 class="section-title">Products &amp; Packaging</h2>
+     <p class="section-sub">Everything your business needs — from platters to pouches.</p>
+   </div>
+   <div class="category-filter">
+     <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+     <button class="filter-btn" onclick="filterProducts('plates', this)">Plates &amp; Bowls</button>
+     <button class="filter-btn" onclick="filterProducts('cups', this)">Cups</button>
+     <button class="filter-btn" onclick="filterProducts('trays', this)">Trays &amp; Boxes</button>
+     <button class="filter-btn" onclick="filterProducts('bags', this)">Bags</button>
+     <button class="filter-btn" onclick="filterProducts('cutlery', this)">Cutlery</button>
+     <button class="filter-btn" onclick="filterProducts('lids', this)">Lids &amp; Covers</button>
+   </div>
+ </div>
+ <div class="products-grid" id="productsGrid">
+
+   <div class="product-card" data-cat="plates" onclick="openModal('Disposable Plates','plates','Available in 6", 9" & 12" sizes. Sturdy, grease-resistant plates ideal for restaurants, events, and takeaway services. Available in plain white and kraft design.')">
+     <div class="product-img">🍽️<span class="product-badge">Popular</span></div>
+     <div class="product-body">
+       <div class="product-cat">Plates &amp; Bowls</div>
+       <div class="product-name">Disposable Plates</div>
+       <div class="product-desc">Grease-resistant, sturdy plates for all food types.</div>
+       <div class="product-footer">
+         <span class="product-sizes">6" · 9" · 12"</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Disposable Plates','plates','Available in 6\", 9\" &amp; 12\" sizes. Sturdy, grease-resistant plates ideal for restaurants, events, and takeaway services. Available in plain white and kraft design.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="plates" onclick="openModal('Soup & Salad Bowls','plates','Deep-set disposable bowls perfect for soups, stews, salads, and desserts. Leak-resistant with optional dome lids available. Sold per sleeve or by carton.')">
+     <div class="product-img">🥣</div>
+     <div class="product-body">
+       <div class="product-cat">Plates &amp; Bowls</div>
+       <div class="product-name">Soup &amp; Salad Bowls</div>
+       <div class="product-desc">Leak-resistant bowls for soups, stews &amp; salads.</div>
+       <div class="product-footer">
+         <span class="product-sizes">12oz · 16oz · 24oz</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Soup &amp; Salad Bowls','plates','Deep-set disposable bowls perfect for soups, stews, salads, and desserts. Leak-resistant with optional dome lids available. Sold per sleeve or by carton.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="cups" onclick="openModal('Paper Cups','cups','Hot & cold beverage cups with secure lid compatibility. Available in various sizes, plain white or custom print options on bulk orders.')">
+     <div class="product-img">☕<span class="product-badge">Hot &amp; Cold</span></div>
+     <div class="product-body">
+       <div class="product-cat">Cups &amp; Containers</div>
+       <div class="product-name">Paper Cups</div>
+       <div class="product-desc">For hot &amp; cold drinks. Lid-compatible, heat-resistant.</div>
+       <div class="product-footer">
+         <span class="product-sizes">4oz · 8oz · 12oz · 16oz</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Paper Cups','cups','Hot &amp; cold beverage cups with secure lid compatibility. Available in various sizes, plain white or custom print options on bulk orders.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="cups" onclick="openModal('Plastic Containers','cups','Clear plastic containers with snap-on lids. Great for meal prep, deli counters, catering, and takeout. Microwave-safe options available.')">
+     <div class="product-img">🥡</div>
+     <div class="product-body">
+       <div class="product-cat">Cups &amp; Containers</div>
+       <div class="product-name">Plastic Containers</div>
+       <div class="product-desc">Snap-on lid containers for meals, deli &amp; catering.</div>
+       <div class="product-footer">
+         <span class="product-sizes">250ml · 500ml · 1L</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Plastic Containers','cups','Clear plastic containers with snap-on lids. Great for meal prep, deli counters, catering, and takeout. Microwave-safe options available.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="trays" onclick="openModal('Food Trays','trays','Compartment trays and plain food trays for takeaways, school canteens, and events. Available in polystyrene and eco kraft board.')">
+     <div class="product-img">🍱<span class="product-badge">Eco Available</span></div>
+     <div class="product-body">
+       <div class="product-cat">Food Trays &amp; Boxes</div>
+       <div class="product-name">Food Trays</div>
+       <div class="product-desc">Compartment &amp; flat trays for takeaway &amp; events.</div>
+       <div class="product-footer">
+         <span class="product-sizes">Small · Medium · Large</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Food Trays','trays','Compartment trays and plain food trays for takeaways, school canteens, and events. Available in polystyrene and eco kraft board.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="trays" onclick="openModal('Takeaway Boxes','trays','Hinged-lid kraft or white takeaway boxes. Grease-proof and sturdy for burgers, chips, chicken, and more. Available in various sizes.')">
+     <div class="product-img">📦</div>
+     <div class="product-body">
+       <div class="product-cat">Food Trays &amp; Boxes</div>
+       <div class="product-name">Takeaway Boxes</div>
+       <div class="product-desc">Hinged-lid boxes for burgers, chips &amp; hot meals.</div>
+       <div class="product-footer">
+         <span class="product-sizes">Regular · Large · XL</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Takeaway Boxes','trays','Hinged-lid kraft or white takeaway boxes. Grease-proof and sturdy for burgers, chips, chicken, and more. Available in various sizes.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="bags" onclick="openModal('Paper Bags','bags','Brown kraft and white paper carry bags with flat or twisted handles. Ideal for bakeries, takeaways, retail, and gifting. Custom sizes available.')">
+     <div class="product-img">🛍️<span class="product-badge">Best Seller</span></div>
+     <div class="product-body">
+       <div class="product-cat">Bags &amp; Wrapping</div>
+       <div class="product-name">Paper Bags</div>
+       <div class="product-desc">Kraft &amp; white carry bags with handles for retail &amp; food.</div>
+       <div class="product-footer">
+         <span class="product-sizes">Small · Medium · Large</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Paper Bags','bags','Brown kraft and white paper carry bags with flat or twisted handles. Ideal for bakeries, takeaways, retail, and gifting. Custom sizes available.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="bags" onclick="openModal('Cling Wrap & Foil','bags','Heavy-duty cling wrap and aluminium foil rolls for food wrapping, storage, and prep. Available in standard and commercial catering sizes.')">
+     <div class="product-img">🌯</div>
+     <div class="product-body">
+       <div class="product-cat">Bags &amp; Wrapping</div>
+       <div class="product-name">Cling Wrap &amp; Foil</div>
+       <div class="product-desc">Food-grade cling wrap &amp; aluminium foil rolls.</div>
+       <div class="product-footer">
+         <span class="product-sizes">Standard · Commercial</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Cling Wrap &amp; Foil','bags','Heavy-duty cling wrap and aluminium foil rolls for food wrapping, storage, and prep. Available in standard and commercial catering sizes.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="cutlery" onclick="openModal('Disposable Cutlery Sets','cutlery','Individual and bundled cutlery sets — forks, knives, spoons, and chopsticks. Clear plastic or compostable CPLA options. Sold per pack or by bulk carton.')">
+     <div class="product-img">🍴</div>
+     <div class="product-body">
+       <div class="product-cat">Cutlery &amp; Straws</div>
+       <div class="product-name">Cutlery Sets</div>
+       <div class="product-desc">Plastic &amp; eco-friendly cutlery — forks, knives, spoons.</div>
+       <div class="product-footer">
+         <span class="product-sizes">Individual · Sets · Bulk</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Disposable Cutlery Sets','cutlery','Individual and bundled cutlery sets — forks, knives, spoons, and chopsticks. Clear plastic or compostable CPLA options. Sold per pack or by bulk carton.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+<div class="product-card" data-cat="cutlery" onclick="openModal('Straws','cutlery','Paper, PLA, and plastic drinking straws in standard and jumbo sizes. Individual wrapping available. Great for restaurants, cafes, and events.')">
+     <div class="product-img">🥤<span class="product-badge">Eco Option</span></div>
+     <div class="product-body">
+       <div class="product-cat">Cutlery &amp; Straws</div>
+       <div class="product-name">Straws</div>
+       <div class="product-desc">Paper, PLA &amp; plastic straws — standard &amp; jumbo sizes.</div>
+       <div class="product-footer">
+         <span class="product-sizes">6mm · 8mm · 12mm</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Straws','cutlery','Paper, PLA, and plastic drinking straws in standard and jumbo sizes. Individual wrapping available. Great for restaurants, cafes, and events.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="lids" onclick="openModal('Cup Lids','lids','Flat, dome, and sipper lids to fit standard cup sizes. Compatible with our paper cups and plastic containers. Available in clear and black.')">
+     <div class="product-img">🫙</div>
+     <div class="product-body">
+       <div class="product-cat">Lids &amp; Covers</div>
+       <div class="product-name">Cup Lids</div>
+       <div class="product-desc">Flat, dome &amp; sipper lids for cups &amp; containers.</div>
+       <div class="product-footer">
+         <span class="product-sizes">8oz · 12oz · 16oz fit</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Cup Lids','lids','Flat, dome, and sipper lids to fit standard cup sizes. Compatible with our paper cups and plastic containers. Available in clear and black.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+   <div class="product-card" data-cat="lids" onclick="openModal('Food Container Lids','lids','Snap-on, hinged, and press-fit lids for food trays and containers. Keeps meals fresh and spill-free during delivery and transport.')">
+     <div class="product-img">🍲<span class="product-badge">Spill-Safe</span></div>
+     <div class="product-body">
+       <div class="product-cat">Lids &amp; Covers</div>
+       <div class="product-name">Container Lids</div>
+       <div class="product-desc">Snap-on &amp; press-fit lids for all container types.</div>
+       <div class="product-footer">
+         <span class="product-sizes">Multiple fits available</span>
+         <button class="order-btn" onclick="event.stopPropagation(); openModal('Container Lids','lids','Snap-on, hinged, and press-fit lids for food trays and containers. Keeps meals fresh and spill-free during delivery and transport.')">Order Now</button>
+       </div>
+     </div>
+   </div>
+
+ </div>
+</section>
+
+<!-- ── HOW TO ORDER ── -->
+<section id="order">
+ <div class="order-bg"></div>
+ <div class="section-header" style="position:relative;z-index:1">
+   <div class="section-tag">Simple Process</div>
+   <h2 class="section-title">How to Place Your Order</h2>
+   <p class="section-sub">No complicated forms — just reach out and we'll get your order sorted fast.</p>
+ </div>
+ <div class="steps-grid">
+   <div class="step-card">
+     <div class="step-num">01</div>
+     <div class="step-icon">📋</div>
+     <div class="step-title">Browse Our Products</div>
+     <p class="step-desc">Explore our full range of disposable packaging products above and note what you need, including sizes and quantities.</p>
+   </div>
+   <div class="step-card">
+     <div class="step-num">02</div>
+     <div class="step-icon">💬</div>
+     <div class="step-title">Contact Us via WhatsApp or Call</div>
+     <p class="step-desc">Send us a WhatsApp message or give us a call with your product list, quantities, and delivery address.</p>
+   </div>
+   <div class="step-card">
+     <div class="step-num">03</div>
+     <div class="step-icon">💰</div>
+     <div class="step-title">Get a Quote</div>
+     <p class="step-desc">We'll send you a quick quote based on your order. Bulk orders get special pricing — just ask!</p>
+   </div>
+   <div class="step-card">
+     <div class="step-num">04</div>
+     <div class="step-icon">🚚</div>
+     <div class="step-title">Confirm &amp; Receive</div>
+     <p class="step-desc">Confirm your order, make payment, and we'll arrange fast delivery or pickup at our location.</p>
+   </div>
+ </div>
+ <div class="order-cta-row">
+   <a href="https://wa.me/27000000000?text=Hi%20Apex%20Packaging!%20I'd%20like%20to%20place%20an%20order." class="btn-whatsapp" target="_blank" id="waLink">
+     <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+     Order on WhatsApp
+   </a>
+   <a href="tel:+27000000000" class="btn-phone" id="phoneLink">
+     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+     Call Us Now
+   </a>
+ </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section id="why">
+ <div class="section-header">
+   <div class="section-tag">Our Edge</div>
+   <h2 class="section-title">Why Choose Apex Packaging?</h2>
+   <p class="section-sub">Trusted by hundreds of businesses — here's what sets us apart.</p>
+ </div>
+ <div class="why-grid">
+   <div class="why-card why-large">
+     <div class="why-icon">🏆</div>
+     <div>
+       <h3>Quality You Can Trust</h3>
+       <p>Every product in our range is selected for durability, food safety, and presentation. Whether you're serving street food or catering a corporate event, your packaging reflects your brand — and we make sure it looks good.</p>
+     </div>
+   </div>
+   <div class="why-card">
+     <div class="why-icon">📦</div>
+     <div>
+       <h3>Bulk Order Pricing</h3>
+       <p>The more you order, the better your price. We offer competitive bulk pricing for restaurants, caterers, and retailers.</p>
+     </div>
+   </div>
+   <div class="why-card">
+     <div class="why-icon">⚡</div>
+     <div>
+       <h3>Fast Turnaround</h3>
+       <p>We keep strong stock levels so your order gets out quickly. Last-minute needs? We've got you covered.</p>
+     </div>
+   </div>
+   <div class="why-card">
+     <div class="why-icon">🌿</div>
+     <div>
+       <h3>Eco-Friendly Options</h3>
+       <p>We stock compostable and recyclable alternatives for businesses looking to reduce their environmental footprint.</p>
+     </div>
+   </div>
+   <div class="why-card">
+     <div class="why-icon">🤝</div>
+     <div>
+       <h3>Personal Service</h3>
+       <p>You deal directly with us — no call centres, no delays. Quick quotes, real answers, and genuine care for your business.</p>
+     </div>
+   </div>
+ </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+ <div>
+   <div class="section-tag">Our Story</div>
+   <h2 class="section-title">About Apex Packaging</h2>
+   <p>Apex Packaging was founded with one simple idea: every business, big or small, deserves reliable, high-quality packaging at a fair price. We've grown into a trusted supplier for restaurants, caterers, retailers, and event companies.</p>
+   <p>We source our products carefully, maintain strong stock availability, and offer the kind of personal service you just can't get from a large corporation. When you order from us, you're dealing with people who genuinely care about your business.</p>
+   <p>From a small food stall to a national catering operation — we're here to keep your business moving.</p>
+   <a href="#contact" class="btn-primary" style="margin-top:.5rem; display:inline-flex;">
+     Get in Touch
+     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="margin-left:.4rem"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+   </a>
+ </div>
+ <div class="about-visual">
+   <div class="about-box about-box-1">🏭</div>
+   <div class="about-box about-box-2">🌿</div>
+   <div class="about-badge">Trusted Since Day One<br>🇿🇦 Proudly Local</div>
+ </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+ <div class="section-header">
+   <div class="section-tag">Get In Touch</div>
+   <h2 class="section-title">Contact &amp; Enquiries</h2>
+   <p class="section-sub">Send us an enquiry or reach out directly — we respond fast.</p>
+ </div>
+ <div class="contact-grid">
+   <div class="contact-info">
+     <h3>Reach Us Directly</h3>
+     <div class="contact-item">
+       <div class="contact-icon">📱</div>
+       <div>
+         <div class="contact-item-label">WhatsApp</div>
+         <div class="contact-item-val"><a href="https://wa.me/27000000000" target="_blank" id="waContact">+27 000 000 0000</a></div>
+       </div>
+     </div>
+     <div class="contact-item">
+       <div class="contact-icon">📞</div>
+       <div>
+         <div class="contact-item-label">Phone</div>
+         <div class="contact-item-val"><a href="tel:+27000000000" id="phoneContact">+27 000 000 0000</a></div>
+       </div>
+     </div>
+     <div class="contact-item">
+       <div class="contact-icon">✉️</div>
+       <div>
+         <div class="contact-item-label">Email</div>
+         <div class="contact-item-val"><a href="mailto:orders@apexpackaging.co.za">orders@apexpackaging.co.za</a></div>
+       </div>
+     </div>
+     <div class="contact-item">
+       <div class="contact-icon">📍</div>
+       <div>
+         <div class="contact-item-label">Location</div>
+         <div class="contact-item-val">South Africa<br><span style="font-size:.82rem;color:#9aab9f">Update with your address</span></div>
+       </div>
+     </div>
+     <div class="contact-item">
+       <div class="contact-icon">🕐</div>
+       <div>
+         <div class="contact-item-label">Business Hours</div>
+         <div class="contact-item-val">Mon – Fri: 8am – 5pm<br>Sat: 9am – 1pm</div>
+       </div>
+     </div>
+   </div>
+   <div class="contact-form-side">
+     <h3>Send an Enquiry</h3>
+     <form id="enquiryForm" onsubmit="submitForm(event)">
+       <div class="form-row">
+         <div class="form-group">
+           <label>Full Name *</label>
+           <input type="text" placeholder="Your name" required />
+         </div>
+         <div class="form-group">
+           <label>Business Name</label>
+           <input type="text" placeholder="Company / restaurant" />
+         </div>
+       </div>
+       <div class="form-row">
+         <div class="form-group">
+           <label>Phone Number *</label>
+           <input type="tel" placeholder="+27 ..." required />
+         </div>
+         <div class="form-group">
+           <label>Email</label>
+           <input type="email" placeholder="you@example.com" />
+         </div>
+       </div>
+       <div class="form-group">
+         <label>Product(s) Interested In *</label>
+         <select required>
+           <option value="">— Select a category —</option>
+           <option>Plates &amp; Bowls</option>
+           <option>Cups &amp; Containers</option>
+           <option>Food Trays &amp; Boxes</option>
+           <option>Bags &amp; Wrapping</option>
+           <option>Cutlery &amp; Straws</option>
+           <option>Lids &amp; Covers</option>
+           <option>Multiple / All Categories</option>
+         </select>
+       </div>
+       <div class="form-group">
+         <label>Your Message / Order Details *</label>
+         <textarea placeholder="Tell us what you need — product names, sizes, estimated quantities, delivery area, etc." required></textarea>
+       </div>
+       <button type="submit" class="submit-btn">Send Enquiry via WhatsApp 💬</button>
+       <p class="form-note">Your message will open WhatsApp with your details pre-filled.</p>
+     </form>
+   </div>
+ </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+ <div class="footer-top">
+   <div class="footer-brand">
+     <a href="#home" class="nav-logo">Apex<span>.</span>Packaging</a>
+     <p>Premium disposable packaging solutions for businesses of all sizes. Quality products, fast delivery, personal service.</p>
+   </div>
+   <div class="footer-col">
+     <h4>Products</h4>
+     <ul>
+       <li><a href="#products">Plates &amp; Bowls</a></li>
+       <li><a href="#products">Cups &amp; Containers</a></li>
+       <li><a href="#products">Food Trays &amp; Boxes</a></li>
+       <li><a href="#products">Bags &amp; Wrapping</a></li>
+       <li><a href="#products">Cutlery &amp; Straws</a></li>
+       <li><a href="#products">Lids &amp; Covers</a></li>
+     </ul>
+   </div>
+   <div class="footer-col">
+     <h4>Quick Links</h4>
+     <ul>
+       <li><a href="#home">Home</a></li>
+       <li><a href="#order">How to Order</a></li>
+       <li><a href="#why">Why Choose Us</a></li>
+       <li><a href="#about">About Us</a></li>
+       <li><a href="#contact">Contact</a></li>
+     </ul>
+   </div>
+   <div class="footer-col">
+     <h4>Contact</h4>
+     <ul>
+       <li><a href="https://wa.me/27000000000">WhatsApp Us</a></li>
+       <li><a href="tel:+27000000000">Call Us</a></li>
+       <li><a href="mailto:orders@apexpackaging.co.za">Email Us</a></li>
+     </ul>
+   </div>
+ </div>
+ <div class="footer-bottom">
+   <p>© 2025 Apex Packaging. All rights reserved.</p>
+   <div class="footer-social">
+     <a href="#" class="social-link" title="Facebook">f</a>
+     <a href="#" class="social-link" title="Instagram">ig</a>
+     <a href="#" class="social-link" title="WhatsApp">wa</a>
+   </div>
+ </div>
+</footer>
+
+<!-- ── FLOATING BUTTON ── -->
+<a href="https://wa.me/27000000000?text=Hi%20Apex%20Packaging!%20I'd%20like%20to%20place%20an%20order." class="float-order" target="_blank" id="floatWa">
+ <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+ Order Now
+</a>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="productModal">
+ <div class="modal">
+   <button class="modal-close" onclick="closeModal()">✕</button>
+   <div class="product-tag" id="modalCat"></div>
+   <h2 id="modalTitle"></h2>
+   <p id="modalDesc"></p>
+   <div class="modal-actions">
+     <a href="#" class="btn-whatsapp" id="modalWa" target="_blank">
+       <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+       Order on WhatsApp
+     </a>
+     <a href="tel:+27000000000" class="btn-outline" id="modalPhone" style="color:var(--ink);border-color:var(--sand);">
+       📞 Call to Order
+     </a>
+   </div>
+ </div>
+</div>
+
+<script>
+ // ── CONFIG — update these with your real details ──
+ const PHONE     = '27000000000';   // Your number with country code, no +
+ const WHATSAPP  = '27000000000';   // Same or different WhatsApp number
+ const EMAIL     = 'orders@apexpackaging.co.za';
+
+ // Auto-update all phone/WA links
+ document.querySelectorAll('[href*="27000000000"]').forEach(el => {
+   if (el.href.includes('wa.me')) el.href = el.href.replace(/27000000000/g, WHATSAPP);
+   else if (el.href.includes('tel:')) el.href = 'tel:+' + PHONE;
+ });
+ document.querySelectorAll('#waContact, #waLink, #floatWa').forEach(el => {
+   if(el) el.href = `https://wa.me/${WHATSAPP}?text=Hi%20Apex%20Packaging!%20I'd%20like%20to%20place%20an%20order.`;
+ });
+
+ // ── NAV MOBILE ──
+ function toggleMenu() {
+   document.getElementById('navLinks').classList.toggle('open');
+ }
+ document.querySelectorAll('.nav-links a').forEach(a => {
+   a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+ });
+
+ // ── PRODUCT FILTER ──
+ function filterProducts(cat, btn) {
+   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+   btn.classList.add('active');
+   document.querySelectorAll('.product-card').forEach(card => {
+     card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+   });
+ }
+
+ // ── PRODUCT MODAL ──
+ function openModal(name, cat, desc) {
+   document.getElementById('modalTitle').textContent = name;
+   document.getElementById('modalCat').textContent = cat.replace('plates','Plates & Bowls').replace('cups','Cups & Containers').replace('trays','Food Trays & Boxes').replace('bags','Bags & Wrapping').replace('cutlery','Cutlery & Straws').replace('lids','Lids & Covers');
+   document.getElementById('modalDesc').textContent = desc;
+   const msg = encodeURIComponent(`Hi Apex Packaging! I'm interested in ordering: ${name}. Could you please send me pricing and availability?`);
+   document.getElementById('modalWa').href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+   document.getElementById('modalPhone').href = `tel:+${PHONE}`;
+   document.getElementById('productModal').classList.add('active');
+ }
+ function closeModal() {
+   document.getElementById('productModal').classList.remove('active');
+ }
+ document.getElementById('productModal').addEventListener('click', function(e) {
+   if (e.target === this) closeModal();
+ });
+
+ // ── CONTACT FORM → WHATSAPP ──
+ function submitForm(e) {
+   e.preventDefault();
+   const form = e.target;
+   const name = form.querySelector('input[type="text"]').value;
+   const phone = form.querySelector('input[type="tel"]').value;
+   const product = form.querySelector('select').value;
+   const message = form.querySelector('textarea').value;
+   const text = `Hi Apex Packaging! I'd like to enquire about an order.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Products:* ${product}\n*Details:* ${message}`;
+   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank');
+ }
+
+ // ── SCROLL-BASED NAV SHADOW ──
+ window.addEventListener('scroll', () => {
+   document.getElementById('navbar').style.boxShadow =
+     window.scrollY > 60 ? '0 4px 30px rgba(0,0,0,.25)' : 'none';
+ });
+
+ // ── FADE-IN ON SCROLL ──
+ const observer = new IntersectionObserver((entries) => {
+   entries.forEach(e => {
+     if (e.isIntersecting) {
+       e.target.style.opacity = '1';
+       e.target.style.transform = 'translateY(0)';
+     }
+   });
+ }, { threshold: 0.1 });
+
+ document.querySelectorAll('.product-card, .step-card, .why-card, .contact-item').forEach(el => {
+   el.style.opacity = '0';
+   el.style.transform = 'translateY(20px)';
+   el.style.transition = 'opacity .5s ease, transform .5s ease';
+   observer.observe(el);
+ });
+</script>
+</body>
+</html>
